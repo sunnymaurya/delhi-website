@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi city guide</title>
+<meta name="claude:search" content="A one-page travel website about Delhi, India's capital, opening with an illustrated dusk skyline of its landmarks. Visitors read its history across the seven cities, browse monuments by era, see neighbourhoods and street food, and check a month-by-month weather chart for the best time to visit. Styled like an illustrated travel poster in red sandstone, marble white and marigold, and laid out to work on phones, tablets and desktops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf3,#1b0f0c);--ink:light-dark(#2a1410,#f6ebe2);--mute:light-dark(#6e4f45,#c9b2a6);
+--red:#9c3520;--red2:light-dark(#9c3520,#6f2414);--gold:#f2a516;--peacock:light-dark(#0d5c63,#5fc7c8);
+--card:light-dark(#ffffff,#2a1915);--line:light-dark(#ecdcd0,#3d2620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
+h3{font-size:24px}
+p{margin:0 0 12px}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{max-width:62ch;color:var(--mute);font-size:18px}
+.scroll{overflow-x:auto}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--red2);color:#fff7ee}
+nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+nav b{font-family:"Rozha One",serif;font-weight:400;font-size:26px;flex:none}
+nav .scroll{display:flex;gap:4px;margin-left:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;white-space:nowrap}
+nav .scroll a:hover,nav .scroll a:focus-visible{background:#ffffff22;outline:none}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(#f6b24a,#f28b5c 55%,#e0675a);color:#2a1410;overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(#1d1640,#4a2453 55%,#8a3b4f);color:#fff3e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#1d1640,#4a2453 55%,#8a3b4f);color:#fff3e8}}
+.hero .txt{position:relative;z-index:2;padding:clamp(36px,6vw,80px) max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(52px,11vw,128px);letter-spacing:-.01em}
+.hero p{font-size:clamp(18px,2.2vw,22px);max-width:34ch;margin-top:12px;font-weight:500}
+.hero svg{width:100%;height:auto;margin-top:-4vw}
+.sun{fill:#fff1c9}
+@media(max-width:600px){nav .in{gap:12px}nav b{font-size:22px}nav .scroll a{padding:10px 8px;font-size:15px}
+.hero svg{width:122%;max-width:none;margin:8px 0 0 -11%}.hero svg text{display:none}}
+.hero .cap{display:none;flex-wrap:wrap;gap:2px 14px;justify-content:center;background:#4a170d;color:#ffe8cf;font-size:13px;font-weight:600;padding:8px 16px 12px;margin:0;max-width:none}
+@media(max-width:600px){.hero .cap{display:flex}}
+:root[data-theme=dark] .sun{fill:#f6e7c8}
+
+/* facts */
+.facts{background:var(--red);color:#fff7ee}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px 32px}
+@media(max-width:600px){.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.fg strong{font-size:30px}}
+.fg div{border-top:2px solid #ffffff55;padding-top:12px}
+.fg strong{display:block;font-family:"Rozha One",serif;font-weight:400;font-size:clamp(36px,4.6vw,52px);line-height:1;color:var(--gold)}
+.fg span{display:block;margin-top:6px}
+.fg small{display:block;opacity:.75;font-size:14px}
+
+/* timeline */
+.tl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:110px 28px minmax(0,1fr);gap:0 14px;align-items:start}
+.tl time{font-weight:600;color:var(--red);text-align:right;padding-top:2px}
+:root[data-theme=dark] .tl time{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl time{color:var(--gold)}}
+.tl i{position:relative;align-self:stretch}
+.tl i::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:3px;background:var(--line)}
+.tl i::after{content:"";position:absolute;left:5px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.tl li.now i::after{background:var(--peacock)}
+.tl div{padding-bottom:22px}
+.tl b{font-size:19px;display:block}
+.tl p{color:var(--mute);margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tl li{grid-template-columns:62px 24px minmax(0,1fr);gap:0 8px}.tl time{font-size:14px}}
+
+/* monuments */
+.mon{background:var(--card)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.tabs button{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--red);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff7ee}
+.tabs button:focus-visible{outline:3px solid var(--peacock);outline-offset:2px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.mg article{background:var(--bg);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.mg svg{width:100%;height:150px}
+.mg .b{padding:16px 18px 20px}
+.mg .era{font-size:14px;font-weight:600;color:var(--peacock)}
+.mg h3{margin:4px 0 8px}
+.mg p{color:var(--mute);font-size:16px;margin:0}
+.mg .tag{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;background:var(--gold);color:#2a1410;padding:2px 10px;border-radius:999px}
+
+/* neighbourhoods */
+.hoods{background:var(--peacock);color:#fff}
+:root[data-theme=dark] .hoods,:root[data-theme=dark] .hoods *{color:#0b2326}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hoods,:root:not([data-theme=light]) .hoods *{color:#0b2326}}
+.hoods .lede{color:inherit;opacity:.85}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px;margin-top:24px;background:#ffffff33;border-radius:16px;overflow:hidden}
+.hg div{background:var(--peacock);padding:22px}
+.hg h3{font-size:26px;margin-bottom:6px}
+.hg p{margin:0;opacity:.9}
+.hg em{font-style:normal;display:block;margin-top:10px;font-weight:600;opacity:1}
+
+/* food */
+.fd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:24px}
+.fd div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.fd svg{width:64px;height:64px}
+.fd b{font-size:19px;display:block}
+.fd p{color:var(--mute);font-size:16px;margin:2px 0 0}
+
+/* weather */
+.wx{background:var(--card)}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:260px;margin-top:28px}
+.bars button{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;border-radius:8px}
+.bars button:focus-visible{outline:3px solid var(--peacock);outline-offset:2px}
+.bars .v{font-size:13px;font-weight:600;margin-bottom:4px}
+.bars .bar{border-radius:8px 8px 0 0;background:#e3a08a}
+.bars .good .bar{background:var(--gold)}
+.bars .hot .bar{background:var(--red)}
+.bars .sel .bar{outline:3px solid var(--ink);outline-offset:1px}
+.bars .m{font-size:13px;margin-top:6px;color:var(--mute)}
+.wnote{margin-top:22px;padding:18px 20px;border-radius:14px;background:var(--bg);border:1px solid var(--line);min-height:96px}
+.wnote b{font-size:19px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* practical */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:24px}
+.pg h3{font-size:22px;margin-bottom:6px;color:var(--red)}
+:root[data-theme=dark] .pg h3{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pg h3{color:var(--gold)}}
+.pg p{color:var(--mute);margin:0}
+.sos{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;background:var(--red);color:#fff7ee;border-radius:16px;padding:20px 24px}
+.sos strong{font-family:"Rozha One",serif;font-weight:400;font-size:44px;line-height:1;color:var(--gold)}
+
+footer{background:#2a1410;color:#e9d7cb;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{font-family:"Rozha One",serif;font-weight:400;font-size:28px;color:#fff7ee}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="in"><b>Dilli</b>
+<div class="scroll"><a href="#history">History</a><a href="#monuments">Monuments</a><a href="#neighbourhoods">Neighbourhoods</a><a href="#food">Food</a><a href="#weather">When to go</a><a href="#practical">Practical</a></div></div></nav>
+
+<header class="hero">
+<div class="txt">
+<h1>Delhi</h1>
+<p>Seven cities stacked on one plain, a thousand years of capitals, and India's busiest kitchen.</p>
+</div>
+<svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrated Delhi skyline at dusk: Qutub Minar, Jama Masjid, India Gate, Lotus Temple and the Red Fort">
+<defs>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9605a" stop-opacity=".55"/><stop offset="1" stop-color="#b4504f" stop-opacity=".7"/></linearGradient>
+<linearGradient id="ss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8442a"/><stop offset="1" stop-color="#8c2f1c"/></linearGradient>
+<linearGradient id="mb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6ec"/><stop offset="1" stop-color="#e9d6c8"/></linearGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d2314"/><stop offset="1" stop-color="#4a170d"/></linearGradient>
+</defs>
+<circle class="sun" cx="1100" cy="190" r="70"/>
+<!-- birds -->
+<g fill="none" stroke="#5a2418" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M880 120q10-10 20 0q10-10 20 0"/><path d="M940 90q8-8 16 0q8-8 16 0"/><path d="M820 150q7-7 14 0q7-7 14 0"/></g>
+<!-- far city haze -->
+<path fill="url(#far)" d="M0 400 L0 360 h60 v-30 h40 v20 h50 v-40 h30 v50 h70 v-25 h40 v35 h90 v-60 h30 v60 h120 v-30 h60 v40 h140 v-45 h40 v45 h120 v-35 h50 v30 h100 v-50 h30 v50 h120 v-30 h60 v40 h60 V400 Z"/>
+
+<!-- Qutub Minar -->
+<g>
+<path fill="url(#ss)" d="M222 440 L232 120 L262 120 L272 440 Z"/>
+<path fill="#7a2614" d="M247 120 L262 120 L272 440 L247 440 Z" opacity=".55"/>
+<g fill="#f6d9b4"><rect x="226" y="330" width="42" height="7" rx="2"/><rect x="228" y="250" width="38" height="7" rx="2"/><rect x="230" y="185" width="34" height="6" rx="2"/><rect x="231" y="140" width="32" height="5" rx="2"/></g>
+<path fill="#f0e3d4" d="M236 120 h22 l-4 -24 h-14z"/><path fill="#b8442a" d="M240 96 h14 l-7 -16z"/>
+</g>
+
+<!-- Jama Masjid -->
+<g>
+<rect x="340" y="350" width="270" height="90" fill="url(#ss)"/>
+<rect x="340" y="350" width="270" height="10" fill="#f6d9b4"/>
+<g fill="#7a2614" opacity=".6"><path d="M380 440v-50a16 16 0 0 1 32 0v50z"/><path d="M459 440v-62a16 16 0 0 1 32 0v62z"/><path d="M538 440v-50a16 16 0 0 1 32 0v50z"/></g>
+<path fill="url(#mb)" d="M400 350a35 40 0 0 1 70 0z"/><path fill="url(#mb)" d="M480 350a42 52 0 0 1 84 0z" transform="translate(-47 0)"/><path fill="url(#mb)" d="M480 350a35 40 0 0 1 70 0z"/>
+<g stroke="#2a1410" stroke-width="1.5" opacity=".35"><path d="M475 298v-12M435 310v-10M515 310v-10"/></g>
+<g fill="url(#ss)"><rect x="330" y="230" width="16" height="210"/><rect x="604" y="230" width="16" height="210"/></g>
+<g fill="#f6d9b4"><rect x="327" y="300" width="22" height="5"/><rect x="601" y="300" width="22" height="5"/></g>
+<g fill="url(#mb)"><path d="M326 230a12 14 0 0 1 24 0z"/><path d="M600 230a12 14 0 0 1 24 0z"/></g>
+</g>
+
+<!-- India Gate -->
+<g>
+<path fill="url(#mb)" d="M690 440 V250 h150 V440 h-45 V330 a30 34 0 0 0 -60 0 V440 Z"/>
+<rect x="680" y="236" width="170" height="18" fill="#f6e9dc"/>
+<rect x="700" y="210" width="130" height="26" fill="#efdccd"/>
+<path fill="#f6e9dc" d="M722 210 a43 22 0 0 1 86 0z"/>
+<path fill="#c9ad98" d="M795 250 h45 V440 h-45z" opacity=".5"/>
+<rect x="760" y="254" width="10" height="20" fill="#c9ad98" opacity=".6"/>
+</g>
+
+<!-- Lotus Temple -->
+<g>
+<path fill="url(#mb)" d="M900 440 q20 -80 70 -110 q-10 60 -20 110z"/>
+<path fill="url(#mb)" d="M1100 440 q-20 -80 -70 -110 q10 60 20 110z"/>
+<path fill="#fffaf3" d="M950 440 q10 -110 50 -150 q40 40 50 150z"/>
+<path fill="#e3cdbd" d="M1000 290 q40 40 50 150 h-50z" opacity=".55"/>
+<path fill="#efe0d2" d="M930 440 q20 -70 50 -95 q-5 55 0 95z"/><path fill="#e1cbbb" d="M1070 440 q-20 -70 -50 -95 q5 55 0 95z"/>
+<rect x="880" y="430" width="240" height="12" fill="#d9c3b2"/>
+</g>
+
+<!-- Red Fort -->
+<g>
+<rect x="1160" y="330" width="290" height="110" fill="url(#ss)"/>
+<g fill="url(#ss)"><path d="M1160 330 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12z"/></g>
+<rect x="1240" y="270" width="90" height="170" fill="#a63c22"/>
+<path fill="#5c1c0e" d="M1268 440 v-70 a17 22 0 0 1 34 0 v70z"/>
+<rect x="1236" y="262" width="98" height="10" fill="#f6d9b4"/>
+<g fill="url(#mb)"><path d="M1246 262a10 14 0 0 1 20 0z"/><path d="M1304 262a10 14 0 0 1 20 0z"/><path d="M1270 262a15 20 0 0 1 30 0z"/></g>
+<g fill="#a63c22"><rect x="1210" y="290" width="22" height="150"/><rect x="1338" y="290" width="22" height="150"/></g>
+<g fill="url(#mb)"><path d="M1207 290a14 16 0 0 1 28 0z"/><path d="M1335 290a14 16 0 0 1 28 0z"/></g>
+<g stroke="#fff6ec" stroke-width="3"><path d="M1285 210v-10"/></g>
+<path fill="#f2a516" d="M1287 200 v22 h30 v-22 z" opacity="0"/>
+<path d="M1285 196 v40" stroke="#2a1410" stroke-width="2"/><path fill="#f2a516" d="M1286 197 h26 v6 h-26z"/><path fill="#fff" d="M1286 203 h26 v6 h-26z"/><path fill="#1a7a3c" d="M1286 209 h26 v6 h-26z"/>
+</g>
+
+<!-- ground, river -->
+<path fill="url(#gnd)" d="M0 438 H1440 V520 H0Z"/>
+<path fill="#e0675a" opacity=".35" d="M0 470 q360 -14 720 0 t720 0 V492 q-360 12 -720 0 t-720 0Z"/>
+<g font-family="Hind,sans-serif" font-size="17" font-weight="600" fill="#ffe8cf" text-anchor="middle">
+<text x="247" y="505">Qutub Minar</text><text x="475" y="505">Jama Masjid</text><text x="765" y="505">India Gate</text><text x="1000" y="505">Lotus Temple</text><text x="1305" y="505">Red Fort</text>
+</g>
+</svg>
+<p class="cap" aria-hidden="true"><span>Qutub Minar</span><span>Jama Masjid</span><span>India Gate</span><span>Lotus Temple</span><span>Red Fort</span></p>
+</header>
+
+<section class="band facts" aria-label="Delhi at a glance"><div class="in fg">
+<div><strong>33 million</strong><span>people in the wider urban area</span><small>about, UN estimate 2025</small></div>
+<div><strong>1,484 km²</strong><span>National Capital Territory</span><small>11 districts, plus New Delhi</small></div>
+<div><strong>3</strong><span>UNESCO World Heritage Sites</span><small>Red Fort, Qutub Minar, Humayun's Tomb</small></div>
+<div><strong>Oct–Mar</strong><span>the season to visit</span><small>clear days, 20–30°C afternoons</small></div>
+</div></section>
+
+<section class="band" id="history"><div class="in two">
+<div>
+<h2>A city rebuilt seven times, never abandoned</h2>
+<p class="lede">Each dynasty that took Delhi built its own city beside the last one. Walk south from Chandni Chowk to Mehrauli and you pass through nearly a thousand years of capitals in an hour's drive.</p>
+<p class="lede">Legend places the Pandavas' Indraprastha under the Purana Qila; excavations there have found layers going back well over two thousand years.</p>
+</div>
+<ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band mon" id="monuments"><div class="in">
+<h2>Monuments worth the queue</h2>
+<p class="lede">Tombs, forts, mosques and temples from the Sultanate to the present. Filter by era.</p>
+<div class="tabs" role="group" aria-label="Filter monuments by era" id="tabs"></div>
+<div class="mg" id="mg"></div>
+</div></section>
+
+<section class="band hoods" id="neighbourhoods"><div class="in">
+<h2>Six neighbourhoods, six different cities</h2>
+<p class="lede">Delhi is best understood one quarter at a time. Pick two a day and use the Metro between them.</p>
+<div class="hg" id="hg"></div>
+</div></section>
+
+<section class="band" id="food"><div class="in">
+<h2>Eat your way from Old Delhi to the south</h2>
+<p class="lede">Delhi's food is Punjabi, Mughlai and street chaat in roughly equal measure. Breakfast is fried, lunch is long, and winter brings the best of it.</p>
+<div class="fd" id="fd"></div>
+</div></section>
+
+<section class="band wx" id="weather"><div class="in">
+<h2>Come in winter, leave before May</h2>
+<p class="lede">Average daily highs by month. Tap a month to see what it is like on the ground.</p>
+<div class="bars" id="bars" role="group" aria-label="Average high temperature by month"></div>
+<div class="key"><span style="--c:var(--gold)">Best time to visit</span><span style="--c:#e3a08a">Manageable</span><span style="--c:var(--red)">Very hot or monsoon</span></div>
+<div class="wnote" id="wnote" aria-live="polite"></div>
+<p style="font-size:14px;color:var(--mute);margin-top:10px">Temperatures are approximate long-term averages for Safdarjung.</p>
+</div></section>
+
+<section class="band" id="practical"><div class="in">
+<h2>Getting in and getting around</h2>
+<div class="pg">
+<div><h3>Arriving</h3><p>Indira Gandhi International Airport is about 16 km south-west of Connaught Place. The Airport Express Metro line reaches New Delhi station in around 20 minutes. New Delhi and Hazrat Nizamuddin are the main rail stations.</p></div>
+<div><h3>The Metro</h3><p>Over 350 km of lines, clean, cheap and air-conditioned. Every train has a women-only coach at the front. Use a contactless card or a QR ticket from the official app; bags are screened at every entrance.</p></div>
+<div><h3>Autos and cabs</h3><p>App cabs and auto-rickshaws cover the last kilometre. In Old Delhi, take a cycle-rickshaw: the lanes off Chandni Chowk are too narrow for anything else.</p></div>
+<div><h3>Etiquette</h3><p>Cover shoulders and knees at mosques, temples and gurdwaras, and remove shoes. Many monuments are closed one day a week: the Red Fort shuts on Mondays.</p></div>
+<div><h3>Air quality</h3><p>From late October to January, smog can be severe. Check the daily AQI, carry an N95 mask, and plan outdoor sightseeing for the afternoon when it is usually clearer.</p></div>
+<div><h3>Money</h3><p>UPI QR payments are everywhere, even at street stalls, but visitors without an Indian account should carry some cash in small notes alongside a card.</p></div>
+</div>
+<div class="sos"><strong>112</strong><span>All-India emergency number: police, fire and ambulance. Tourist helpline 1363.</span></div>
+</div></section>
+
+<footer class="band"><div class="in">
+<div><b>Dilli</b><p style="margin:4px 0 0">An illustrated guide to India's capital.</p></div>
+<p style="max-width:52ch;margin:0">Figures are rounded and may change; check opening hours and ticket prices before you go.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+const tl=[
+["c. 1060","Lal Kot","The Tomar Rajputs build the first fort city, later enlarged by Prithviraj Chauhan as Qila Rai Pithora."],
+["1199","Mehrauli and the Qutub","Qutb-ud-din Aibak begins the Qutub Minar after the Ghurid conquest; the Delhi Sultanate begins."],
+["1303","Siri","Alauddin Khalji walls a new city against Mongol raids. Its ruins lie around Shahpur Jat."],
+["1321","Tughlaqabad","Ghiyas-ud-din Tughlaq raises a vast rubble-stone fortress on the rocky ridge."],
+["1354","Firozabad","Firoz Shah Tughlaq moves the capital to the Yamuna and installs an Ashokan pillar on his palace."],
+["1538","Dinpanah and Purana Qila","Humayun begins a citadel; Sher Shah Suri completes the Old Fort."],
+["1648","Shahjahanabad","Shah Jahan finishes the Red Fort and the walled city of Old Delhi, with Chandni Chowk as its spine."],
+["1931","New Delhi","Lutyens and Baker's imperial capital is inaugurated, twenty years after the capital moved from Calcutta."],
+["1947","Capital of India","Independence is declared from the Red Fort, a ceremony repeated every 15 August.",1]
+];
+$('#tl').innerHTML=tl.map(([d,t,p,n])=>`<li${n?' class="now"':''}><time>${d}</time><i></i><div><b>${t}</b><p>${p}</p></div></li>`).join('');
+
+// small monument drawings
+const S='#b8442a',D='#7a2614',M='#f6ece2',m='#dcc6b6',G='#f2a516';
+const sky=c=>`<rect width="300" height="150" fill="${c}"/><rect y="128" width="300" height="22" fill="#6d2314"/>`;
+const art={
+qutub:sky('#f6c46b')+`<path fill="${S}" d="M136 130 L141 20 L159 20 L164 130Z"/><path fill="${D}" d="M150 20h9l5 110h-14z" opacity=".5"/><g fill="#f6d9b4"><rect x="138" y="95" width="24" height="4"/><rect x="139" y="65" width="22" height="4"/><rect x="140" y="40" width="20" height="4"/></g><path fill="${M}" d="M143 20h14l-3-12h-8z"/>`,
+humayun:sky('#f3a77a')+`<rect x="70" y="88" width="160" height="42" fill="${S}"/><rect x="95" y="66" width="110" height="24" fill="${S}"/><g fill="${D}" opacity=".55"><path d="M140 130v-28a10 10 0 0 1 20 0v28z"/><path d="M90 130v-20a8 8 0 0 1 16 0v20z"/><path d="M194 130v-20a8 8 0 0 1 16 0v20z"/></g><path fill="${M}" d="M118 66a32 36 0 0 1 64 0z"/><path fill="${m}" d="M150 30a32 36 0 0 1 32 36h-32z" opacity=".6"/><path stroke="${G}" stroke-width="3" d="M150 30v-10"/><g fill="${M}"><path d="M98 66a8 10 0 0 1 16 0z"/><path d="M186 66a8 10 0 0 1 16 0z"/></g>`,
+redfort:sky('#f7b85e')+`<rect x="30" y="80" width="240" height="50" fill="${S}"/><rect x="110" y="50" width="80" height="80" fill="#a63c22"/><path fill="#5c1c0e" d="M136 130v-34a14 16 0 0 1 28 0v34z"/><rect x="106" y="45" width="88" height="7" fill="#f6d9b4"/><g fill="${M}"><path d="M116 45a8 11 0 0 1 16 0z"/><path d="M168 45a8 11 0 0 1 16 0z"/><path d="M138 45a12 16 0 0 1 24 0z"/></g><path d="M30 80v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6z" fill="${S}"/><path d="M190 80v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6z" fill="${S}"/>`,
+jama:sky('#f1956a')+`<rect x="60" y="88" width="180" height="42" fill="${S}"/><g fill="${M}"><path d="M86 88a22 26 0 0 1 44 0z"/><path d="M124 88a26 34 0 0 1 52 0z"/><path d="M170 88a22 26 0 0 1 44 0z"/></g><g fill="${S}"><rect x="50" y="30" width="10" height="100"/><rect x="240" y="30" width="10" height="100"/></g><g fill="${M}"><path d="M48 30a7 9 0 0 1 14 0z"/><path d="M238 30a7 9 0 0 1 14 0z"/></g>`,
+gate:sky('#f4c27c')+`<path fill="${M}" d="M105 130V50h90v80h-25V80a20 22 0 0 0-40 0v50z"/><rect x="98" y="42" width="104" height="10" fill="#fff8ef"/><rect x="112" y="26" width="76" height="16" fill="#efdccd"/><path fill="${m}" d="M170 52h25v78h-25z" opacity=".5"/>`,
+lotus:sky('#f6b07c')+`<path fill="${M}" d="M95 130q14-60 50-80q-8 40-10 80z"/><path fill="${M}" d="M205 130q-14-60-50-80q8 40 10 80z"/><path fill="#fffaf3" d="M125 130q6-70 25-96q19 26 25 96z"/><path fill="${m}" d="M150 34q19 26 25 96h-25z" opacity=".6"/><rect x="80" y="124" width="140" height="6" fill="${m}"/>`,
+lodhi:sky('#f2c07a')+`<ellipse cx="60" cy="110" rx="50" ry="34" fill="#3f7a4a"/><ellipse cx="250" cy="108" rx="54" ry="36" fill="#356b40"/><rect x="110" y="80" width="80" height="50" fill="#a88a6a"/><path fill="#c6ab8c" d="M118 80a32 34 0 0 1 64 0z"/><g fill="#8a6e52" opacity=".6"><path d="M140 130v-26a10 10 0 0 1 20 0v26z"/></g>`,
+akshardham:sky('#f39c6e')+`<rect x="60" y="92" width="180" height="38" fill="#e7a56a"/><rect x="90" y="70" width="120" height="24" fill="#d98f55"/><g fill="#f0b77e"><path d="M100 70q12-34 24 0z"/><path d="M132 70q18-50 36 0z"/><path d="M176 70q12-34 24 0z"/></g><g fill="#b86c38" opacity=".5"><rect x="80" y="98" width="8" height="32"/><rect x="110" y="98" width="8" height="32"/><rect x="182" y="98" width="8" height="32"/><rect x="212" y="98" width="8" height="32"/></g>`,
+};
+
+const mons=[
+["sultanate","qutub","Qutub Minar","1199–1220s, Delhi Sultanate","A 72.5 m fluted tower of red and buff sandstone, with the rust-free Iron Pillar standing in the mosque courtyard below.","UNESCO site"],
+["sultanate","lodhi","Lodhi Garden","15th–16th century","Tombs of the Sayyid and Lodi rulers set in a 90-acre park, where half of south Delhi takes its morning walk.",""],
+["mughal","humayun","Humayun's Tomb","1570, Mughal","The first great garden tomb in India, in red sandstone and white marble, and the direct ancestor of the Taj Mahal.","UNESCO site"],
+["mughal","redfort","Red Fort","1648, Mughal","Shah Jahan's palace-fortress. The Lahori Gate faces Chandni Chowk; inside, the Diwan-i-Khas once held the Peacock Throne.","UNESCO site · closed Mondays"],
+["mughal","jama","Jama Masjid","1656, Mughal","One of India's largest mosques. Climb the southern minaret for the best view over Old Delhi's rooftops.",""],
+["modern","gate","India Gate","1931, British era","A 42 m war memorial on Kartavya Path, lit up after dark, with the National War Memorial just behind it.",""],
+["modern","lotus","Lotus Temple","1986, Bahá'í","A flower of 27 marble-clad petals, open to people of every faith for silent prayer. Closed Mondays.",""],
+["modern","akshardham","Akshardham","2005, Hindu","A vast carved sandstone and marble temple complex by the Yamuna. Phones and cameras must be left at the gate.",""],
+];
+const eras=[["all","All"],["sultanate","Sultanate"],["mughal","Mughal"],["modern","Modern"]];
+let era='all';
+const drawMons=()=>{
+  $('#tabs').innerHTML=eras.map(([k,l])=>`<button id="era-${k}" data-k="${k}" aria-pressed="${k===era}">${l}</button>`).join('');
+  $('#mg').innerHTML=mons.filter(x=>era==='all'||x[0]===era).map(([,a,t,e,p,g])=>`<article><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${art[a]}</svg><div class="b"><div class="era">${e}</div><h3>${t}</h3><p>${p}</p>${g?`<span class="tag">${g}</span>`:''}</div></article>`).join('');
+};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;era=b.dataset.k;drawMons();$('#era-'+era).focus()});
+drawMons();
+
+const hoods=[
+["Chandni Chowk","Shah Jahan's grand avenue, now a tangle of spice markets, silver lanes and 200-year-old sweet shops.","Go for: Khari Baoli spice market, Paranthe Wali Gali"],
+["Connaught Place","Two white Georgian rings of colonnades around a central park; the commercial heart of New Delhi.","Go for: Janpath shopping, Agrasen ki Baoli nearby"],
+["Hauz Khas","A 14th-century reservoir and madrasa ruins wrapped by a village of cafés, galleries and boutiques.","Go for: sunset over the lake, deer park walk"],
+["Lodhi Colony","Quiet 1940s housing blocks painted with India's first public art district of large-scale murals.","Go for: Lodhi Art District, Khan Market dinner"],
+["Mehrauli","The oldest continuously inhabited part of Delhi, scattered with over 400 tombs, wells and step-wells.","Go for: Mehrauli Archaeological Park, Rajon ki Baoli"],
+["Nizamuddin","The living Sufi shrine of Hazrat Nizamuddin Auliya, where qawwali is sung on Thursday evenings.","Go for: qawwali, kebabs in the basti, Sunder Nursery"],
+];
+$('#hg').innerHTML=hoods.map(([t,p,g])=>`<div><h3>${t}</h3><p>${p}</p><em>${g}</em></div>`).join('');
+
+// food icons drawn simply
+const plate=(c1,c2,c3)=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="28" fill="#e9d6c8"/><circle cx="32" cy="34" r="22" fill="#fffaf3"/><circle cx="26" cy="32" r="11" fill="${c1}"/><circle cx="40" cy="38" r="9" fill="${c2}"/><circle cx="38" cy="26" r="4" fill="${c3}"/></svg>`;
+const food=[
+["Chole bhature","Spiced chickpeas with a puffed, deep-fried bread. Delhi's favourite late breakfast.",plate('#e8b871','#b8642a','#3f7a4a')],
+["Parathas","Stuffed and fried in ghee in Paranthe Wali Gali since the 1870s: potato, paneer, even banana.",plate('#e9b55a','#d58a3a','#f2a516')],
+["Butter chicken","Tandoori chicken in a tomato and butter gravy, a dish Delhi has claimed since Partition.",plate('#d9542a','#f0a05c','#fff6ec')],
+["Nihari and kebabs","Slow-cooked overnight stew and seekh kebabs around Jama Masjid, best early or after dark.",plate('#7a3418','#9c4a20','#3f7a4a')],
+["Chaat","Papdi, aloo tikki and golgappe: sweet, sour, spicy and crunchy all at once.",plate('#f0c27a','#e6a14a','#9c3520')],
+["Daulat ki chaat","A winter-only cloud of whipped milk foam with saffron, sold in Old Delhi before the sun melts it.",plate('#fff2dc','#f4dcb0','#f2a516')],
+];
+$('#fd').innerHTML=food.map(([t,p,i])=>`<div>${i}<span><b>${t}</b><p>${p}</p></span></div>`).join('');
+
+const mo=[
+["Jan",21,1,"Cool, often foggy mornings; the Republic Day parade on 26 January."],
+["Feb",24,1,"Clear and pleasant. Flowers in Mughal Gardens open to the public."],
+["Mar",30,1,"Warm days and Holi, the festival of colours."],
+["Apr",36,0,"Heating up quickly; sightsee early in the morning."],
+["May",40,2,"The hottest month, often above 45°C on the worst days."],
+["Jun",39,2,"Hot and humid until the monsoon arrives near the end of the month."],
+["Jul",35,2,"Monsoon rain, humid and green; expect waterlogged roads."],
+["Aug",34,2,"The wettest stretch of the monsoon."],
+["Sep",34,0,"Rains taper off; still humid."],
+["Oct",33,1,"Dry and warm, with Dussehra and Diwali lighting up the city. Smog starts to rise late in the month."],
+["Nov",28,1,"Comfortable afternoons, but this is often the worst month for air quality."],
+["Dec",23,1,"Crisp winter sun, fog at night, and the best street food season."],
+];
+const cls=['','good','hot'];
+let sel=new Date().getMonth();
+const drawWx=()=>{
+  $('#bars').innerHTML=mo.map(([m,t,c],i)=>`<button id="m-${i}" data-i="${i}" class="${cls[c===0?0:c]}${i===sel?' sel':''}" aria-pressed="${i===sel}" aria-label="${m}, ${t} degrees"><span class="v">${t}°</span><span class="bar" style="height:${t/42*80}%"></span><span class="m">${m}</span></button>`).join('');
+  const [m,t,c,n]=mo[sel];
+  $('#wnote').innerHTML=`<b>${m}: about ${t}°C highs</b><p style="margin:4px 0 0">${n}</p>`;
+};
+$('#bars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.i;drawWx();$('#m-'+sel).focus()});
+drawWx();
+}
+</script>
+</body>
+</html>
