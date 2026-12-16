@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delhi city guide</title>
+<meta name="description" content="An illustrated guide to Delhi, India's capital: a thousand years of history, monuments by era, neighbourhoods, street food, the best months to visit and practical travel tips.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239c3520'/%3E%3Cpath d='M27 56 L29 12 h6 L37 56Z' fill='%23f6d9b4'/%3E%3C/svg%3E">
 <meta name="claude:search" content="A one-page travel website about Delhi, India's capital, opening with an illustrated dusk skyline of its landmarks. Visitors read its history across the seven cities, browse monuments by era, see neighbourhoods and street food, and check a month-by-month weather chart for the best time to visit. Styled like an illustrated travel poster in red sandstone, marble white and marigold, and laid out to work on phones, tablets and desktops.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf3,#1b0f0c);--ink:light-dark(#2a1410,#f6ebe2);--mute:light-dark(#6e4f45,#c9b2a6);
@@ -383,7 +388,7 @@ const mo=[
 const cls=['','good','hot'];
 let sel=new Date().getMonth();
 const drawWx=()=>{
-  $('#bars').innerHTML=mo.map(([m,t,c],i)=>`<button id="m-${i}" data-i="${i}" class="${cls[c===0?0:c]}${i===sel?' sel':''}" aria-pressed="${i===sel}" aria-label="${m}, ${t} degrees"><span class="v">${t}°</span><span class="bar" style="height:${t/42*80}%"></span><span class="m">${m}</span></button>`).join('');
+  $('#bars').innerHTML=mo.map(([m,t,c],i)=>`<button id="m-${i}" data-i="${i}" class="${cls[c===0?0:c]}${i===sel?' sel':''}" aria-pressed="${i===sel}" aria-label="${t}° ${m}"><span class="v">${t}°</span><span class="bar" style="height:${t/42*80}%"></span><span class="m">${m}</span></button>`).join('');
   const [m,t,c,n]=mo[sel];
   $('#wnote').innerHTML=`<b>${m}: about ${t}°C highs</b><p style="margin:4px 0 0">${n}</p>`;
 };
