@@ -1,6 +1,6 @@
 # delhi-website
 
-An illustrated one-page travel guide to Delhi: history, monuments, neighbourhoods, food, weather and practical tips. It is a single responsive `index.html` with no build step.
+Green Delhi: an illustrated one-page guide to Delhi's green spaces (Ridge forests, biodiversity parks, Asola Bhatti sanctuary, heritage gardens, city forests, wetlands and parks), its wildlife and flowering seasons, with a finder that suggests the nearest green spaces to any Delhi area. It is a single responsive `index.html` with no build step.
 
 ## Run locally
 
