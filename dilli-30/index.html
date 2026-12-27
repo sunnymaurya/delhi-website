@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dilli in thirty places</title>
+<meta name="claude:search" content="An animated, interactive map of Delhi's thirty best places from a personal field journal. Pick a time of day and the sky, sun and map change to light up the places that are best then; filter by who you are going with, tap a pin for a card with a feeling, a couplet and a song, or press play to watch a guided tour travel across the city. Feels like an illustrated city poster crossed with a travel journal.">
+<meta name="description" content="An animated, interactive map of Delhi's thirty best places. Pick a time of day and the city lights up where it's at its best.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231a46'/%3E%3Ccircle cx='32' cy='30' r='12' fill='%23ee8448'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ede1,#141026);--ink:light-dark(#231b14,#f1eadf);--panel:light-dark(#fffaf1,#1f1838);--line:light-dark(#d9ccb7,#3a3158);--muted:light-dark(#6d6152,#b3a9c4);--sand:#d9673c;--marble:#fbf6ec;--river:#46b3a9;--neem:#5f8f4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:"Yatra One",Mukta,serif;font-weight:400}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:relative;overflow:hidden;color:var(--sky-ink);transition:background 1.2s ease,color .8s;padding:28px 0 0;min-height:min(100vh,940px)}
+.sky[data-t=dawn]{--sky-ink:#fff7ec;background:linear-gradient(180deg,#2c2a5a 0%,#b85f6e 48%,#f3b27f 100%)}
+.sky[data-t=morning]{--sky-ink:#1d2533;background:linear-gradient(180deg,#5aa7d6 0%,#a9d6ea 55%,#f1e2bf 100%)}
+.sky[data-t=afternoon]{--sky-ink:#1d2533;background:linear-gradient(180deg,#2f86c4 0%,#8cc8e6 55%,#efd49a 100%)}
+.sky[data-t=dusk]{--sky-ink:#fff4ea;background:linear-gradient(180deg,#231a46 0%,#8e3b63 50%,#ee8448 100%)}
+.sky[data-t=night]{--sky-ink:#eef0ff;background:linear-gradient(180deg,#080b20 0%,#141a40 60%,#262b5a 100%)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;margin:6px 0 10px}
+.lede{font-size:17px;max-width:30ch;margin:0 0 18px;opacity:.92}
+.lbl{font-size:13px;font-weight:600;opacity:.8;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:6px 13px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:15px;font-weight:600;opacity:.75;transition:all .25s}
+.chip[aria-pressed=true]{opacity:1;background:var(--sky-ink);color:var(--chip-on,#1d2533)}
+.sky[data-t=morning] .chip[aria-pressed=true],.sky[data-t=afternoon] .chip[aria-pressed=true]{--chip-on:#f4ede1}
+.tour{margin-top:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.play{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--sand);color:#fff;font-size:17px;font-weight:700;display:inline-flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.play svg{width:16px;height:16px}
+.count{font-size:14px;opacity:.85}
+</style>
+<header class="sky" id="sky" data-t="dusk">
+  <svg id="sun" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h1>Dilli, in thirty places</h1>
+        <p class="lede">Twenty years of walking this city. Pick a time of day and Delhi lights up where it's at its best.</p>
+        <div class="lbl" id="tlab">When are you going?</div>
+        <div class="chips" id="times" role="group" aria-labelledby="tlab"></div>
+        <div class="lbl" id="wlab">Who's coming?</div>
+        <div class="chips" id="whos" role="group" aria-labelledby="wlab"></div>
+        <div class="tour">
+          <button class="play" id="play" aria-label="Play tour"><svg viewBox="0 0 16 16"><path id="pico" d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span id="ptxt">Take the tour</span></button>
+          <span class="count" id="count"></span>
+        </div>
+      </div>
+
+<style>
+.mapbox{position:relative}
+#map{width:100%;height:auto;display:block;max-height:82vh}
+.pin{cursor:pointer;transition:opacity .5s}
+.pin circle.dot{fill:var(--marble);stroke:var(--sand);stroke-width:3;transition:r .3s}
+.pin text{font:700 15px Mukta,sans-serif;fill:#3b2318;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin.off{opacity:.22}
+.pin.hot circle.halo{animation:pulse 2.2s ease-out infinite}
+.pin circle.halo{fill:none;stroke:#ffd9a8;stroke-width:2;opacity:0}
+.pin.sel circle.dot{fill:var(--sand);stroke:#fff}
+.pin.sel text{fill:#fff}
+@keyframes pulse{0%{opacity:.9;r:16}100%{opacity:0;r:36}}
+.river{fill:none;stroke:var(--river);stroke-linecap:round}
+.flow{fill:none;stroke:#bff0ea;stroke-width:2;stroke-dasharray:4 14;animation:flow 3s linear infinite;opacity:.7}
+@keyframes flow{to{stroke-dashoffset:-72}}
+.zone{font:600 15px Mukta,sans-serif;fill:currentColor;opacity:.55;letter-spacing:.02em}
+.trail{fill:none;stroke:var(--sand);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:2 8}
+.rick{transition:transform .9s cubic-bezier(.45,.05,.3,1)}
+.namebadge{font:700 15px Mukta,sans-serif}
+@media(max-width:600px){#sun{opacity:.45}}
+</style>
+      <div class="mapbox">
+        <svg id="map" viewBox="0 0 700 1000" role="img" aria-label="Stylised map of Delhi with thirty numbered places">
+          <defs>
+            <radialGradient id="glow"><stop offset="0" stop-color="#ffe2b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g id="base"></g>
+          <g id="trails"></g>
+          <g id="pins"></g>
+          <g id="rick" class="rick" style="opacity:0"><circle r="11" fill="#fff" stroke="var(--sand)" stroke-width="3"/><circle r="4" fill="var(--sand)"/></g>
+          <g id="badge" style="opacity:0;transition:opacity .3s"><rect rx="8" fill="#231b14" opacity=".9"/><text class="namebadge" fill="#fff"></text></g>
+        </svg>
+      </div>
+
+<style>
+.card{background:var(--panel);color:var(--ink);border-radius:18px;padding:22px 22px 20px;box-shadow:0 18px 40px rgba(10,5,30,.28);position:relative;overflow:hidden}
+.card .no{font-weight:700;color:var(--sand);font-size:14px}
+.card h2{font-size:30px;line-height:1.08;margin:2px 0 4px}
+.card .area{color:var(--muted);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.facts div{border-top:1.5px solid var(--line);padding-top:6px;font-size:14px;line-height:1.3}
+.facts b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.quirk{font-size:15px;margin:0 0 12px}
+.feel{font-family:"Yatra One",serif;font-size:20px;line-height:1.35;color:var(--sand);margin:0 0 14px}
+.couplet{background:light-dark(#f3e7d2,#2a2148);border-radius:12px;padding:12px 14px;font-style:italic;font-size:15px;line-height:1.45}
+.couplet small{display:block;font-style:normal;color:var(--muted);margin-top:4px;font-size:13px}
+.song{margin-top:12px;font-size:15px;display:flex;gap:8px;align-items:baseline}
+.song span{color:var(--sand)}
+.nav{display:flex;justify-content:space-between;margin-top:16px;gap:8px}
+.nav button{min-height:44px;flex:1;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.card.swap{animation:swap .5s ease}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+      <article class="card" id="card" aria-live="polite"></article>
+    </div>
+  </div>
+  <svg id="skyline" aria-hidden="true" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" style="display:block;width:100%;height:120px;margin-top:22px;position:relative;z-index:1">
+    <path fill="var(--bg)" d="M0,140 L0,118 L60,118 L60,104 Q92,66 124,104 L124,118 L170,118 L176,40 L184,40 L190,118 L230,118 L230,80 L248,80 L248,62 L262,52 L276,62 L276,80 L294,80 L294,118 L350,118 L350,96 L380,96 L380,74 Q420,20 460,74 L460,96 L490,96 L490,118 L540,118 L546,30 L551,24 L556,30 L562,118 L600,118 L600,70 L612,70 L612,118 L660,118 L660,60 L700,60 L700,118 L760,118 Q770,84 790,100 Q800,70 820,96 Q840,62 860,96 Q880,70 890,100 Q910,84 920,118 L980,118 L980,94 Q1010,62 1040,94 L1040,118 L1070,118 L1074,46 L1082,46 L1086,118 L1110,118 L1114,46 L1122,46 L1126,118 L1200,118 L1200,140 Z"/>
+  </svg>
+</header>
+
+<style>
+.all{max-width:1240px;margin:0 auto;padding:26px 20px 10px}
+.all h2{font-size:clamp(26px,3.5vw,36px);margin:0 0 4px;line-height:1.1}
+.all p{margin:0 0 14px;color:var(--muted)}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px}
+.tile{scroll-snap-align:start;flex:0 0 172px;min-height:112px;text-align:left;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:12px;display:flex;flex-direction:column;gap:4px;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile[aria-current=true]{border-color:var(--sand)}
+.tile .n{font-weight:700;color:var(--sand);font-size:14px}
+.tile .t{font-weight:700;line-height:1.2}
+.tile .m{font-size:13px;color:var(--muted);margin-top:auto}
+.tile.dim{opacity:.45}
+.railnav{display:flex;gap:8px;justify-content:flex-end}
+.railnav button{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px}
+footer{max-width:1240px;margin:0 auto;padding:6px 20px 36px;font-size:13px;color:var(--muted)}
+</style>
+<section class="all">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+    <div><h2>All thirty, in my order</h2><p>The places I'd send a friend to first. Faded ones aren't at their best at the time or company you picked.</p></div>
+    <div class="railnav"><button id="rl" aria-label="Scroll left">‹</button><button id="rr" aria-label="Scroll right">›</button></div>
+  </div>
+  <div class="rail" id="rail"></div>
+</section>
+<footer>From a Delhi field journal in progress. Lines are by poets now in the public domain or written fresh; songs are named only. Ticket prices and timings change, so check before you go. The map is a sketch, not to scale in the busy old city.</footer>
+
+<script>
+{
+const P=[
+[1,"Safdarjung Tomb","Jor Bagh",28.5893,77.2106,"dusk","Partner","Ticket","Sunset, Oct–Mar","Called the last flicker of Mughal architecture.","The sandstone goes from pink to orange to grey while you're still deciding to leave.","Umr-e-daraaz maang ke laaye the chaar din / Do aarzoo mein kat gaye, do intezaar mein","Bahadur Shah Zafar","Abhi Na Jao Chhod Kar · Hum Dono"],
+[2,"Lodhi Garden","Lodhi Road",28.5931,77.2197,"dawn","Solo","Free","Early morning; fog in Jan","Ducks, a glasshouse and 500-year-old tombs in one park.","Wet grass, steaming breath, and a dome appearing out of January fog.","Dheere dheere re mana, dheere sab kuch hoye / Maali seenche sau ghada, ritu aaye phal hoye","Kabir","Here Comes the Sun · The Beatles"],
+[3,"Humayun's Tomb","Nizamuddin",28.5933,77.2507,"morning","Family","Ticket","Opening time, Oct–Mar","Its garden plan inspired the Taj Mahal's.","That first look through the gateway: the dome fills the arch and you forget to breathe.","A thing of beauty is a joy for ever: / Its loveliness increases","John Keats","Waqt Ne Kiya · Kaagaz Ke Phool"],
+[4,"Qutub Minar","Mehrauli",28.5245,77.1855,"morning","Family","Ticket","8 am, Oct–Mar","An iron pillar here hasn't rusted in 1,600 years.","Neck craned back, a school-trip memory, and pigeons circling 70 metres up.","Dilli jo ek shahr tha aalam mein intikhab / Rehte the muntakhab hi jahan rozgaar ke","Mir Taqi Mir","Viva la Vida · Coldplay"],
+[5,"Jama Masjid","Old Delhi",28.6488,77.2352,"afternoon","Solo","Free","Late afternoon","India's largest mosque courtyard; the minaret climb is extra.","Hot red stone under bare feet, then the azaan rolls across and the pigeons lift together.","Na tha kuchh to Khuda tha, kuchh na hota to Khuda hota / Duboya mujh ko hone ne, na hota main to kya hota","Ghalib","Arziyan · Delhi-6"],
+[6,"Chandni Chowk","Old Delhi",28.6565,77.2305,"morning","Friends","Free","Before 10 am","Once had a moonlit canal down its middle.","Ghee, jasmine, diesel and someone shouting 'side!', all in one breath.","Kabira khada bazaar mein, maange sabki khair / Na kahu se dosti, na kahu se bair","Kabir","Masakali · Delhi-6"],
+[7,"Red Fort","Old Delhi",28.6578,77.2432,"morning","Family","Ticket","Winter morning","The Independence Day speech is given from here.","Standing where emperors sat and hearing only school kids and crows.","Agar firdaus bar roo-e-zameen ast / Hameen ast o hameen ast o hameen ast","Amir Khusro, inscribed in the Diwan-e-Khas","Jab Pyar Kiya To Darna Kya · Mughal-e-Azam"],
+[8,"Nizamuddin Dargah","Nizamuddin Basti",28.5913,77.2418,"dusk","Solo","Free","Thursday evening","Amir Khusro, who shaped qawwali, is buried here.","Rose petals and incense in a tight lane, then the harmonium hits and the courtyard sways.","Chhap tilak sab chheeni re mose naina milaike / Baat agam keh deeni re mose naina milaike","Amir Khusro","Kun Faya Kun · Rockstar"],
+[9,"Mehrauli Archaeological Park","Mehrauli",28.5150,77.1915,"morning","Solo","Free","Winter morning","Over 100 monuments across 1,000 years in one park.","Lost on a dirt path, a 700-year-old tomb appears behind a tree like it was waiting.","Jis ko falak ne loot ke veeraan kar diya / Hum rehne waale hain usi ujde dayaar ke","Mir Taqi Mir","Musafir Hoon Yaaron · Parichay"],
+[10,"Sunder Nursery","Nizamuddin",28.5990,77.2428,"morning","Family","Ticket","Weekend morning","Once a British plant nursery, now a 90-acre heritage park.","A picnic mat, water channels murmuring, and Humayun's dome over the trees.","Patta patta boota boota haal hamara jaane hai / Jaane na jaane gul hi na jaane, baagh to saara jaane hai","Mir Taqi Mir","Chaudhvin Ka Chand · Chaudhvin Ka Chand"],
+[11,"India Gate","Kartavya Path",28.6129,77.2295,"night","Family","Free","After dark","Over 13,000 names are carved on the arch.","Balloon sellers, ice-cream carts and a whole city out in winter jackets.","Saare jahan se achha Hindostan hamara / Hum bulbulein hain iski, ye gulsitan hamara","Iqbal","Ae Mere Watan Ke Logon · Lata Mangeshkar"],
+[12,"Hauz Khas Village","Hauz Khas",28.5535,77.1940,"dusk","Partner","Free","Sunset","The lake is a 13th-century reservoir.","Sitting in a broken arch with the lake turning gold and music leaking from a rooftop.","Ishq ne Ghalib nikamma kar diya / Varna hum bhi aadmi the kaam ke","Ghalib","Dilli Wali Girlfriend · Yeh Jawaani Hai Deewani"],
+[13,"Bangla Sahib","Connaught Place",28.6264,77.2091,"night","Family","Free","Late night","Its kitchen feeds thousands daily, free.","Cold marble at midnight, warm kada prasad in your palm, a golden dome in still water.","Nanak naam chardi kala / Tere bhaane sarbat da bhala","Ardas","Ik Onkar · Rang De Basanti"],
+[14,"Connaught Place","Central Delhi",28.6315,77.2167,"dusk","Friends","Spend","Evening","Two rings of white colonnades from the 1930s.","White pillars, first salary, first date: every corridor holds an older you.","Hazaaron khwahishen aisi ki har khwahish pe dam nikle / Bahut nikle mere armaan lekin phir bhi kam nikle","Ghalib","Ek Ajnabee Haseena Se · Ajnabee"],
+[15,"Paranthe Wali Gali","Old Delhi",28.6628,77.2252,"morning","Friends","Spend","Breakfast","Paranthas fried in ghee, recipes from the 1870s.","Stomach full of ghee and a lane so narrow you share the bench with strangers.","Ghee mein talay sapne, garam garam paranthe / Dilli ne pet bhara, dil ne bhi kuch maange","original","Bhor Bhaye · Delhi-6"],
+[16,"Lotus Temple","Kalkaji",28.5535,77.2588,"dusk","Solo","Free","Dusk; shut Mondays","Open to all faiths; you sit inside in silence.","A thousand people inside and you can hear your own heartbeat.","Hazaar log, ek khamoshi / Yahan chup rehna hi hai dua ki boli","original","The Sound of Silence · Simon & Garfunkel"],
+[17,"Akshardham","East Delhi",28.6127,77.2773,"dusk","Family","Free","Evening, for the water show","Built in five years by thousands of artisans.","Carved elephants by the hundred and the water show lighting up faces in the dark.","Payoji maine Ram ratan dhan paayo / Vastu amolik di mere satguru","Mirabai","Om Jai Jagdish Hare · aarti"],
+[18,"Agrasen ki Baoli","Connaught Place",28.6262,77.2250,"afternoon","Partner","Free","Afternoon","A stepwell of 108 steps hidden among offices.","108 steps down, the traffic fades and bats rustle in the dark at the bottom.","Seedhi seedhi neeche utro, shor upar chhoot jaata hai / Pathar ki thandak mein ek purana sach mil jaata hai","original","Stairway to Heaven · Led Zeppelin"],
+[19,"Majnu ka Tilla","North Delhi",28.7020,77.2280,"afternoon","Friends","Spend","Afternoon","Delhi's Tibetan colony since the 1960s.","Spicy laphing, cold hands, and prayer flags flapping over the Yamuna.","Prayer flags in a Delhi breeze / A little Tibet, a cup of butter tea","original","Iktara · Wake Up Sid"],
+[20,"Khan Market","Central Delhi",28.6002,77.2272,"dusk","Partner","Spend","Evening","Named after the Pathan leader Khan Abdul Jabbar Khan.","Book smell at Bahrisons, then cold coffee upstairs above the parking chaos.","Pothi padh padh jag mua, pandit bhaya na koye / Dhai aakhar prem ka, padhe so pandit hoye","Kabir","Tum Se Hi · Jab We Met"],
+[21,"Dilli Haat","INA",28.5733,77.2075,"dusk","Family","Ticket","Evening","Every state has a food stall here.","Litti from Bihar and momos from Sikkim at one table under fairy lights.","Ek aangan mein saara Bharat, ek thali mein saare rang / Litti, momo, appam, kahwa, sab ek hi sang","original","Yeh Jo Desh Hai Tera · Swades"],
+[22,"Purana Qila","Pragati Maidan",28.6096,77.2437,"afternoon","Partner","Ticket","Winter afternoon","Digs here go back 2,500 years.","Rowing a paddle boat badly while massive old walls watch you laugh.","My name is Ozymandias, King of Kings; / Look on my Works, ye Mighty, and despair!","Shelley","Pehla Nasha · Jo Jeeta Wohi Sikandar"],
+[23,"Tughlaqabad Fort","Tughlaqabad",28.5135,77.2610,"afternoon","Friends","Ticket","After monsoon rain","Legend says a Sufi saint cursed it to stay deserted.","Wind across giant broken walls and not another human in sight.","Ya rahe Hisar, ya base Gujjar / Ya rahe ujar","curse attributed to Nizamuddin Auliya","Viva la Vida · Coldplay"],
+[24,"Sanjay Van","Vasant Kunj",28.5340,77.1730,"dawn","Solo","Free","Dawn","Hides the 12th-century walls of Lal Kot.","Peacock calls at dawn and the city gone within ten steps of the gate.","Woods are lovely, dark and deep, / But I have promises to keep","Robert Frost","Phir Se Ud Chala · Rockstar"],
+[25,"Karim's","Old Delhi",28.6452,77.2286,"night","Friends","Spend","Dinner","The founders say they cooked for the Mughal court.","Steaming korma, khamiri roti, and the Jama Masjid lane buzzing outside.","Hum ko maalum hai jannat ki haqiqat lekin / Dil ke khush rakhne ko Ghalib ye khayal achha hai","Ghalib","Inhi Logon Ne · Pakeezah"],
+[26,"Sunday Book Bazaar","Daryaganj",28.6398,77.2432,"morning","Solo","Spend","Sunday by 9 am","Books sold by weight.","Digging through a pile and finding a book someone signed to their love in 1987.","Pothi padh padh jag mua, pandit bhaya na koye / Dhai aakhar prem ka, padhe so pandit hoye","Kabir","Kitaabein Bahut Si · Baazigar"],
+[27,"Amrit Udyan","Rashtrapati Bhavan",28.6143,77.1994,"morning","Family","Free","Feb–Mar, booked slot","The gardens open to the public only a few weeks a year.","Rows of tulips and a queue of families in their Sunday best.","I wandered lonely as a cloud / ... A host, of golden daffodils","Wordsworth","Rang De Basanti · Rang De Basanti"],
+[28,"Sarojini Nagar","Sarojini Nagar",28.5770,77.1990,"afternoon","Friends","Spend","Weekday afternoon","Export-surplus clothes for a fraction of the price.","Shouts of '200-200-200!' and the triumph of a ₹150 jacket.","Do sau, do sau, sab do sau / Sarojini mein mol-bhaav hi hai asli jadoo","original","Mera Joota Hai Japani · Shree 420"],
+[29,"National Museum","Janpath",28.6118,77.2194,"afternoon","Kids","Ticket","Afternoon; shut Mondays","Home to the 4,500-year-old Dancing Girl from Mohenjo-daro.","Standing in front of a 4,500-year-old figure and feeling suddenly very new.","Maati kahe kumhaar se, tu kya raunde moye / Ek din aisa aayega, main raundungi toye","Kabir","Space Oddity · David Bowie"],
+[30,"Yamuna ghat","Kashmere Gate",28.6680,77.2430,"dawn","Partner","Spend","Sunrise, Dec–Feb","Siberian gulls swarm the boats every winter.","White gulls exploding off the water around your little boat at sunrise.","Khusrau dariya prem ka, ulti wa ki dhaar / Jo utra so doob gaya, jo dooba so paar","Amir Khusro","Nadaan Parindey · Rockstar"]
+].map(a=>({n:a[0],name:a[1],area:a[2],lat:a[3],lng:a[4],t:a[5],who:a[6],cost:a[7],when:a[8],quirk:a[9],feel:a[10],lines:a[11],by:a[12],song:a[13]}));
+
+const T=[["dawn","Dawn"],["morning","Morning"],["afternoon","Afternoon"],["dusk","Dusk"],["night","Night"]];
+const WH=["Anyone","Solo","Partner","Friends","Family","Kids"];
+const SUN={dawn:[70,860,"#ffcf8a",60],morning:[520,110,"#fff3c4",46],afternoon:[740,90,"#fff7d6",46],dusk:[950,860,"#ff9a5a",70],night:[520,110,"#f1f3ff",34]};
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// projection: lng 77.15–77.30, lat 28.495–28.715
+const X=lng=>(lng-77.15)/0.15*640+30, Y=lat=>(28.715-lat)/0.22*940+30;
+P.forEach(p=>{p.x=X(p.lng);p.y=Y(p.lat)});
+
+let S=Object.assign({sel:1,t:null,who:"Anyone"},window.claude?.hot?.data||{});
+if(!S.t){const h=new Date().getHours();S.t=h<7?"dawn":h<11?"morning":h<16?"afternoon":h<19?"dusk":"night"}
+window.claude?.hot?.snapshot?.(()=>({sel:S.sel,t:S.t,who:S.who}));
+
+// base map
+const river=[[28.72,77.232],[28.70,77.236],[28.68,77.240],[28.665,77.247],[28.645,77.252],[28.625,77.256],[28.605,77.262],[28.585,77.268],[28.565,77.282],[28.545,77.292],[28.52,77.300],[28.495,77.305]].map(([a,b])=>[X(b),Y(a)]);
+const rp="M"+river.map(p=>p.join(",")).join(" L");
+const green=[[28.625,77.170,55,90],[28.535,77.175,48,70],[28.505,77.245,70,40],[28.69,77.205,30,45],[28.593,77.222,16,12],[28.595,77.247,22,12]];
+$("base").innerHTML=
+ green.map(([a,b,rx,ry])=>`<ellipse cx="${X(b)}" cy="${Y(a)}" rx="${rx}" ry="${ry}" fill="#5f8f4e" opacity=".28"/>`).join("")+
+ `<ellipse cx="${X(77.218)}" cy="${Y(28.598)}" rx="210" ry="250" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="2" stroke-dasharray="6 8"/>`+
+ `<path class="river" d="${rp}" stroke-width="22" opacity=".85"/><path class="flow" d="${rp}"/>`+
+ [["Old Delhi",28.672,77.195],["Lutyens' Delhi",28.622,77.168],["Nizamuddin",28.578,77.252],["Mehrauli",28.505,77.160],["South Delhi",28.556,77.222],["Across the Yamuna",28.635,77.272],["Ring Road",28.548,77.240]].map(([t,a,b])=>`<text class="zone" x="${X(b)}" y="${Y(a)}">${t}</text>`).join("")+
+ `<text class="zone" x="${X(77.262)}" y="${Y(28.70)}" style="font-style:italic">Yamuna</text>`;
+
+$("pins").innerHTML=P.map(p=>`<g class="pin" data-n="${p.n}" tabindex="0" role="button" aria-label="${esc(p.n+'. '+p.name)}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})"><circle r="26" fill="transparent"/><circle class="halo" r="16"/><circle class="dot" r="16"/><text>${p.n}</text></g>`).join("");
+
+// controls
+$("times").innerHTML=T.map(([k,l])=>`<button class="chip" data-t="${k}">${l}</button>`).join("");
+$("whos").innerHTML=WH.map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join("");
+$("rail").innerHTML=P.map(p=>`<button class="tile" data-n="${p.n}"><span class="n">No. ${p.n}</span><span class="t">${esc(p.name)}</span><span class="m">${esc(p.when)} · ${esc(p.who)}</span></button>`).join("");
+
+const fits=p=>p.t===S.t&&(S.who==="Anyone"||p.who===S.who);
+function paintSky(){
+  $("sky").dataset.t=S.t;
+  const [cx,cy,c,r]=SUN[S.t];
+  const stars=S.t==="night"?Array.from({length:40},(_,i)=>`<circle cx="${(i*137)%1000}" cy="${(i*71)%520}" r="${i%3?1.2:2}" fill="#fff" opacity="${.3+(i%5)/10}"/>`).join(""):"";
+  $("sun").innerHTML=stars+`<circle cx="${cx}" cy="${cy}" r="${r*3}" fill="${c}" opacity=".12"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" opacity=".85"/>`;
+  document.querySelectorAll("#times .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===S.t));
+  document.querySelectorAll("#whos .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===S.who));
+  let k=0;
+  document.querySelectorAll(".pin").forEach(g=>{const p=P[g.dataset.n-1],f=fits(p);k+=f;g.classList.toggle("hot",f);g.classList.toggle("off",!f);g.classList.toggle("sel",p.n===S.sel)});
+  document.querySelectorAll(".tile").forEach(b=>{const p=P[b.dataset.n-1];b.classList.toggle("dim",!fits(p));b.setAttribute("aria-current",p.n===S.sel)});
+  const lab=T.find(t=>t[0]===S.t)[1].toLowerCase();
+  $("count").textContent=k?`${k} place${k>1?"s":""} at their best at ${lab}${S.who!=="Anyone"?" for "+S.who.toLowerCase():""}`:"Nothing on my list fits that. Try another time.";
+}
+const tname={dawn:"Dawn",morning:"Morning",afternoon:"Afternoon",dusk:"Dusk",night:"Night"};
+function showCard(n,anim=true){
+  S.sel=n;const p=P[n-1],c=$("card");
+  const [l1,l2]=p.lines.split(" / ");
+  c.innerHTML=`<div class="no">No. ${p.n} of 30</div><h2>${esc(p.name)}</h2><div class="area">${esc(p.area)}</div>
+  <div class="facts"><div><b>Go at</b>${esc(tname[p.t])}</div><div><b>Best with</b>${esc(p.who)}</div><div><b>Cost</b>${esc(p.cost)}</div></div>
+  <p class="quirk">${esc(p.quirk)} <span style="color:var(--muted)">${esc(p.when)}.</span></p>
+  <p class="feel">${esc(p.feel)}</p>
+  <div class="couplet">${esc(l1)}<br>${esc(l2||"")}<small>${esc(p.by==="original"?"written for this journal":"— "+p.by)}</small></div>
+  <div class="song"><span>♫</span>${esc(p.song)}</div>
+  <div class="nav"><button id="prev">‹ No. ${p.n===1?30:p.n-1}</button><button id="next">No. ${p.n===30?1:p.n+1} ›</button></div>`;
+  if(anim){c.classList.remove("swap");void c.offsetWidth;c.classList.add("swap")}
+  $("prev").onclick=()=>{stop();pick(p.n===1?30:p.n-1)};$("next").onclick=()=>{stop();pick(p.n===30?1:p.n+1)};
+  const b=$("badge"),tx=b.querySelector("text");tx.textContent=p.name;
+  const w=p.name.length*8.2+20,bx=Math.min(Math.max(p.x-w/2,6),694-w),by=p.y-54<8?p.y+26:p.y-54;
+  tx.setAttribute("x",bx+10);tx.setAttribute("y",by+19);
+  const r=b.querySelector("rect");r.setAttribute("x",bx);r.setAttribute("y",by);r.setAttribute("width",w);r.setAttribute("height",28);b.style.opacity=1;
+  paintSky();
+}
+function pick(n){showCard(n)}
+
+// tour
+let run=0,touring=false;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function route(){
+  const pool=P.filter(fits).length>1?P.filter(fits):[...P];
+  const out=[pool.sort((a,b)=>b.y-a.y)[0]],left=pool.slice(1);
+  while(left.length){const l=out[out.length-1];left.sort((a,b)=>Math.hypot(a.x-l.x,a.y-l.y)-Math.hypot(b.x-l.x,b.y-l.y));out.push(left.shift())}
+  return out;
+}
+function stop(){run++;touring=false;$("ptxt").textContent="Take the tour";$("pico").setAttribute("d","M3 1.5v13l11-6.5z");$("play").setAttribute("aria-label","Play tour");$("rick").style.opacity=0}
+async function tour(){
+  touring=true;const id=++run,r=route(),tr=$("trails"),rk=$("rick");
+  tr.innerHTML="";$("ptxt").textContent="Stop tour";$("pico").setAttribute("d","M3 2h4v12H3zM9 2h4v12H9z");$("play").setAttribute("aria-label","Stop tour");
+  rk.style.transition="none";rk.setAttribute("transform",`translate(${r[0].x},${r[0].y})`);rk.style.opacity=1;void rk.getBoundingClientRect();rk.style.transition="";
+  for(let i=0;i<r.length;i++){
+    if(id!==run)return;
+    if(i){const a=r[i-1],b=r[i],ln=document.createElementNS(NS,"path");
+      ln.setAttribute("d",`M${a.x},${a.y} Q${(a.x+b.x)/2+18},${(a.y+b.y)/2-18} ${b.x},${b.y}`);ln.setAttribute("class","trail");tr.appendChild(ln);
+      rk.setAttribute("transform",`translate(${b.x},${b.y})`);await sleep(950);if(id!==run)return}
+    showCard(r[i].n);await sleep(2600);
+  }
+  if(id===run)stop();
+}
+$("play").onclick=()=>{touring?stop():tour()};
+
+// events
+$("times").onclick=e=>{const b=e.target.closest("button");if(!b)return;stop();S.t=b.dataset.t;$("trails").innerHTML="";const f=P.find(fits);f&&!fits(P[S.sel-1])?showCard(f.n):paintSky()};
+$("whos").onclick=e=>{const b=e.target.closest("button");if(!b)return;stop();S.who=b.dataset.w;const f=P.find(fits);f&&!fits(P[S.sel-1])?showCard(f.n):paintSky()};
+$("pins").onclick=e=>{const g=e.target.closest(".pin");if(g){stop();pick(+g.dataset.n)}};
+$("pins").onkeydown=e=>{const g=e.target.closest(".pin");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();stop();pick(+g.dataset.n)}};
+$("rail").onclick=e=>{const b=e.target.closest(".tile");if(b){stop();pick(+b.dataset.n);$("card").scrollIntoView({behavior:"smooth",block:"nearest"})}};
+$("rl").onclick=()=>$("rail").scrollBy({left:-400,behavior:"smooth"});$("rr").onclick=()=>$("rail").scrollBy({left:400,behavior:"smooth"});
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight"){stop();pick(S.sel===30?1:S.sel+1)}if(e.key==="ArrowLeft"){stop();pick(S.sel===1?30:S.sel-1)}});
+
+// entrance: pins drop in
+document.querySelectorAll(".pin").forEach((g,i)=>{g.style.opacity=0;setTimeout(()=>{g.style.opacity=""},120+i*45)});
+const first=P.find(fits);showCard(first&&S.sel===1?first.n:S.sel,false);
+
+// layout: stack on narrow screens
+const mq=matchMedia("(max-width:980px)");
+function lay(m){const g=document.querySelector(".grid");g.style.gridTemplateColumns=m.matches?"minmax(0,1fr)":""}
+mq.addEventListener("change",lay);lay(mq);
+}
+</script>
+</body>
+</html>
